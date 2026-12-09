@@ -6,6 +6,7 @@ A lightweight, client-side profile banner generator with a minimalist Windows in
 
 - Live banner preview
 - Editable identity, descriptor, metadata, and technical annotation
+- Five distinct visual templates: Memory Map, Forensic Log, Disassembly, Editorial, and Network Topology
 - Left, centered, and right-aligned layouts
 - Accent color picker
 - Multiple banner dimensions
