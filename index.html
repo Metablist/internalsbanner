@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0f">
+<title>Internals Banner — Minimalist profile banner studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#090b0f;--panel:#10141b;--panel2:#151b24;--line:#252d39;--muted:#8793a3;--text:#e8edf4;--accent:#70a9df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b0e13;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em;font-size:13px}.brand-mark{width:28px;height:28px;border:1px solid #45617c;color:#8ab9e8;display:grid;place-items:center;font:12px 'DM Mono';transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}
+.header-right{display:flex;align-items:center;gap:14px;color:var(--muted);font:11px 'DM Mono';letter-spacing:.08em}.status{width:7px;height:7px;border-radius:50%;background:#76b99a;display:inline-block;margin-right:7px}
+main{max-width:1440px;margin:0 auto;padding:30px 28px 46px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px}.eyebrow{font:11px 'DM Mono';color:var(--accent);letter-spacing:.16em;text-transform:uppercase}.intro h1{font-size:clamp(25px,3vw,36px);margin:7px 0 5px;letter-spacing:-.045em}.intro p{margin:0;color:var(--muted);font-size:14px}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0}.panel-head span{font:10px 'DM Mono';color:var(--muted)}
+.controls{padding:17px 18px 20px;display:grid;gap:17px}.field{display:grid;gap:7px}.field label,.field-title{font:10px 'DM Mono';color:#a5b0bf;letter-spacing:.1em;text-transform:uppercase}.field input,.field select{width:100%;height:39px;border:1px solid #303b49;border-radius:5px;background:#0c1016;color:var(--text);padding:0 11px;font:13px 'Space Grotesk';outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-row{display:flex;align-items:center;gap:10px}.color-row input[type=color]{width:40px;height:34px;padding:3px;border:1px solid #303b49;background:#0c1016;border-radius:5px}.color-row small{color:var(--muted);font:11px 'DM Mono'}.toggle-list{display:grid;gap:11px}.toggle{display:flex;justify-content:space-between;align-items:center;color:#c4ccd7;font-size:12px}.toggle input{accent-color:#70a9df;width:15px;height:15px}.section-rule{height:1px;background:var(--line);margin:0}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.preset{height:34px;border:1px solid #303b49;background:#0c1016;color:#aab5c3;border-radius:5px;font:10px 'DM Mono';cursor:pointer}.preset.active,.preset:hover{border-color:#6d9fcf;color:#dcecff;background:#15202b}
+.actions{display:flex;gap:9px}.btn{border:1px solid #354454;background:#151d27;color:#d9e7f4;padding:11px 14px;border-radius:5px;font:11px 'DM Mono';letter-spacing:.05em;cursor:pointer;transition:.15s}.btn:hover{border-color:#79aede;background:#1a2938}.btn.primary{background:#dceafa;color:#101820;border-color:#dceafa;font-weight:500}.btn.primary:hover{background:#fff}.btn.full{width:100%}
+.preview-panel{min-width:0}.preview-area{padding:24px;background:radial-gradient(ellipse at 50% 45%,#1a2532 0%,#111720 48%,#0d1118 100%);min-height:360px;display:flex;align-items:center;justify-content:center}.canvas-wrap{width:100%;max-width:1050px;box-shadow:0 22px 65px #0009;border:1px solid #344252;line-height:0}.canvas-wrap canvas{width:100%;height:auto;display:block}.preview-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font:10px 'DM Mono';color:var(--muted);gap:10px}.preview-foot strong{color:#cbd6e3;font-weight:400}.hint{padding:15px 18px;color:var(--muted);font-size:11px;line-height:1.6;border-top:1px solid var(--line)}
+footer{max-width:1440px;margin:0 auto;padding:0 28px 26px;color:#596575;font:10px 'DM Mono';display:flex;justify-content:space-between;gap:15px}
+@media(max-width:850px){main{padding:22px 16px 34px}.workspace{grid-template-columns:1fr}.preview-area{min-height:220px;padding:16px}header{padding:0 16px}.intro{align-items:start;flex-direction:column}.header-right{font-size:9px}}
+@media(max-width:420px){.two{grid-template-columns:1fr}.preview-foot{font-size:9px}footer{padding:0 16px 20px;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brand-mark"><span>∴</span></div><span>INTERNALS<span style="color:#6e9fcf">BANNER</span></span></div><div class="header-right"><span><i class="status"></i>LOCAL RENDER</span><span>V 1.0</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">PROFILE GRAPHICS / STUDIO 01</div><h1>Build your signal.</h1><p>A minimalist banner generator for people who work below the surface.</p></div><div class="eyebrow">NO ACCOUNT · NO UPLOADS</div></div>
+<div class="workspace">
+<section class="panel"><div class="panel-head"><h2>Banner configuration</h2><span>01 — EDIT</span></div>
+<div class="controls">
+<div class="field"><label for="name">Primary identity</label><input id="name" maxlength="24" value="METABLIST" placeholder="YOUR NAME"></div>
+<div class="field"><label for="subtitle">Descriptor</label><input id="subtitle" maxlength="54" value="WINDOWS INTERNALS  /  SECURITY RESEARCH"></div>
+<div class="two"><div class="field"><label for="tag1">Metadata left</label><input id="tag1" maxlength="24" value="NT / SYSTEMS"></div><div class="field"><label for="tag2">Metadata right</label><input id="tag2" maxlength="24" value="AMD64 · 0x8664"></div></div>
+<div class="field"><label for="detail">Technical annotation</label><input id="detail" maxlength="72" value="ntoskrnl.exe   ·   MmMapViewOfSection   ·   0x00007FF6"></div>
+<div class="field"><label>Accent colour</label><div class="color-row"><input id="accent" type="color" value="#70a9df"><small id="hex">#70A9DF</small></div></div>
+<div class="field"><label>Layout preset</label><div class="presets"><button class="preset active" data-layout="left">01 / LEFT</button><button class="preset" data-layout="center">02 / CENTER</button><button class="preset" data-layout="right">03 / RIGHT</button></div></div>
+<div class="field"><label>Canvas dimensions</label><select id="size"><option value="1500x500">1500 × 500 — Profile banner</option><option value="1600x400">1600 × 400 — Wide</option><option value="1920x600">1920 × 600 — HD</option><option value="1200x400">1200 × 400 — Compact</option></select></div>
+<div class="section-rule"></div>
+<div class="field"><label>Visual details</label><div class="toggle-list">
+<label class="toggle">Fine grid <input id="grid" type="checkbox" checked></label>
+<label class="toggle">Corner coordinates <input id="coords" type="checkbox" checked></label>
+<label class="toggle">Technical side labels <input id="labels" type="checkbox" checked></label>
+<label class="toggle">Subtle scanlines <input id="scan" type="checkbox"></label>
+</div></div>
+<div class="actions"><button class="btn" id="reset">RESET</button><button class="btn primary" id="download" style="flex:1">↓ EXPORT PNG</button></div>
+<button class="btn full" id="randomize">GENERATE ALTERNATE ANNOTATION</button>
+</div></section>
+<section class="panel preview-panel"><div class="panel-head"><h2>Live preview</h2><span>02 — OUTPUT</span></div><div class="preview-area"><div class="canvas-wrap"><canvas id="banner" width="1500" height="500" aria-label="Live banner preview"></canvas></div></div><div class="preview-foot"><span><strong id="dimensions">1500 × 500 PX</strong>　/　PNG EXPORT</span><span>RENDERED IN YOUR BROWSER</span></div><div class="hint">The preview scales to fit this window. Export creates a full-resolution PNG using the selected dimensions. Your text and settings stay in this browser session only.</div></section>
+</div>
+</main>
+<footer><span>INTERNALSBANNER / PERSONAL GRAPHIC TOOL</span><span>DESIGNED FOR THE DETAILS THAT MATTER.</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('banner'),ctx=canvas.getContext('2d');
+let layout='left';
+const defaults={name:'METABLIST',subtitle:'WINDOWS INTERNALS  /  SECURITY RESEARCH',tag1:'NT / SYSTEMS',tag2:'AMD64 · 0x8664',detail:'ntoskrnl.exe   ·   MmMapViewOfSection   ·   0x00007FF6',accent:'#70a9df'};
+const annotations=['EPROCESS  ·  ETHREAD  ·  KPROCESS','VirtualAllocEx  /  NtQueryInformationProcess','PE32+  ·  IMAGE_NT_HEADERS64  ·  RVA','CR3  →  PML4  →  PDPT  →  PD  →  PT','IRQL  ·  DISPATCH_LEVEL  ·  PASSIVE_LEVEL','MmMapViewOfSection  ·  VAD  ·  PTE'];
+function draw(){
+ const [w,h]=$('size').value.split('x').map(Number);canvas.width=w;canvas.height=h;
+ const accent=$('accent').value, name=$('name').value.trim()||'YOUR NAME', subtitle=$('subtitle').value.trim(), tag1=$('tag1').value.trim(),tag2=$('tag2').value.trim(),detail=$('detail').value.trim();
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#090d13';ctx.fillRect(0,0,w,h);
+ let grad=ctx.createRadialGradient(w*.52,h*.5,0,w*.52,h*.5,w*.8);grad.addColorStop(0,'#131d29');grad.addColorStop(1,'#090d13');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+ if($('grid').checked){ctx.strokeStyle='rgba(125,158,190,.075)';ctx.lineWidth=1;for(let x=0;x<w;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<h;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}}
+ // restrained frame and registration marks
+ ctx.strokeStyle='rgba(142,170,198,.23)';ctx.lineWidth=1;ctx.strokeRect(26,26,w-52,h-52);
+ const mark=(x,y,sx,sy)=>{ctx.beginPath();ctx.moveTo(x,y+sy*18);ctx.lineTo(x,y);ctx.lineTo(x+sx*18,y);ctx.stroke()};
+ mark(26,26,1,1);mark(w-26,26,-1,1);mark(26,h-26,1,-1);mark(w-26,h-26,-1,-1);
+ const anchor=layout==='left'?w*.105:layout==='right'?w*.895:w*.5,align=layout==='left'?'left':layout==='right'?'right':'center';
+ ctx.textAlign=align;ctx.textBaseline='alphabetic';
+ const lineX=layout==='left'?anchor:layout==='right'?anchor:anchor;
+ const top=h*.31;
+ ctx.fillStyle=accent;ctx.font='500 '+Math.round(h*.025)+'px "DM Mono",monospace';ctx.fillText('FIELD NOTES   /   001',anchor,top);
+ ctx.fillStyle='#edf2f8';ctx.font='700 '+Math.round(h*.135)+'px "Space Grotesk",Arial,sans-serif';ctx.fillText(name.toUpperCase(),anchor,top+h*.20);
+ ctx.fillStyle=accent;ctx.fillRect(layout==='right'?anchor-w*.22:layout==='center'?anchor-w*.11:anchor,top+h*.235,w*.22,3);
+ ctx.fillStyle='#aab8c8';ctx.font='500 '+Math.round(h*.031)+'px "DM Mono",monospace';ctx.fillText(subtitle.toUpperCase(),anchor,top+h*.31);
+ ctx.fillStyle='#738397';ctx.font='400 '+Math.round(h*.022)+'px "DM Mono",monospace';ctx.fillText(detail,anchor,top+h*.43);
+ // bottom metadata rail
+ const railY=h*.82;ctx.strokeStyle='rgba(142,170,198,.25)';ctx.beginPath();ctx.moveTo(w*.07,railY-h*.055);ctx.lineTo(w*.93,railY-h*.055);ctx.stroke();
+ ctx.textAlign='left';ctx.fillStyle='#91a2b5';ctx.font='500 '+Math.round(h*.021)+'px "DM Mono",monospace';ctx.fillText(tag1.toUpperCase(),w*.07,railY);
+ ctx.textAlign='right';ctx.fillText(tag2.toUpperCase(),w*.93,railY);
+ if($('labels').checked){ctx.textAlign='left';ctx.fillStyle='#56687c';ctx.font='400 '+Math.round(h*.017)+'px "DM Mono",monospace';ctx.fillText('KERNEL MODE',w*.07,h*.13);ctx.textAlign='right';ctx.fillText('RESEARCH / ANALYSIS',w*.93,h*.13)}
+ if($('coords').checked){ctx.fillStyle='#56687c';ctx.font='400 '+Math.round(h*.015)+'px "DM Mono",monospace';ctx.textAlign='left';ctx.fillText('0x00000000',w*.07,h*.92);ctx.textAlign='right';ctx.fillText('0x'+w.toString(16).toUpperCase()+' : '+h.toString(16).toUpperCase(),w*.93,h*.92)}
+ if($('scan').checked){ctx.fillStyle='rgba(0,0,0,.13)';for(let y=0;y<h;y+=4)ctx.fillRect(0,y,w,1)}
+ $('hex').textContent=accent.toUpperCase();$('dimensions').textContent=w+' × '+h+' PX';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',draw));
+document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b===btn));draw()}));
+$('download').addEventListener('click',()=>{const a=document.createElement('a');a.download='internals-banner.png';a.href=canvas.toDataURL('image/png');a.click()});
+$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('size').value='1500x500';['grid','coords','labels'].forEach(k=>$(k).checked=true);$('scan').checked=false;layout='left';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.layout==='left'));draw()});
+$('randomize').addEventListener('click',()=>{$('detail').value=annotations[Math.floor(Math.random()*annotations.length)];draw()});
+draw();
+</script>
+</body></html>
