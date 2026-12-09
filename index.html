@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#090b0f">
 <title>Internals Banner — Minimalist profile banner studio</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap');
 :root{color-scheme:dark;--bg:#090b0f;--panel:#10141b;--panel2:#151b24;--line:#252d39;--muted:#8793a3;--text:#e8edf4;--accent:#70a9df}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh}
 header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0b0e13;position:sticky;top:0;z-index:5}
@@ -14,7 +14,7 @@ header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:
 .header-right{display:flex;align-items:center;gap:14px;color:var(--muted);font:11px 'DM Mono';letter-spacing:.08em}.status{width:7px;height:7px;border-radius:50%;background:#76b99a;display:inline-block;margin-right:7px}
 main{max-width:1440px;margin:0 auto;padding:30px 28px 46px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:20px}.eyebrow{font:11px 'DM Mono';color:var(--accent);letter-spacing:.16em;text-transform:uppercase}.intro h1{font-size:clamp(25px,3vw,36px);margin:7px 0 5px;letter-spacing:-.045em}.intro p{margin:0;color:var(--muted);font-size:14px}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0}.panel-head span{font:10px 'DM Mono';color:var(--muted)}
-.controls{padding:17px 18px 20px;display:grid;gap:17px}.field{display:grid;gap:7px}.field label,.field-title{font:10px 'DM Mono';color:#a5b0bf;letter-spacing:.1em;text-transform:uppercase}.field input,.field select{width:100%;height:39px;border:1px solid #303b49;border-radius:5px;background:#0c1016;color:var(--text);padding:0 11px;font:13px 'Space Grotesk';outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-row{display:flex;align-items:center;gap:10px}.color-row input[type=color]{width:40px;height:34px;padding:3px;border:1px solid #303b49;background:#0c1016;border-radius:5px}.color-row small{color:var(--muted);font:11px 'DM Mono'}.toggle-list{display:grid;gap:11px}.toggle{display:flex;justify-content:space-between;align-items:center;color:#c4ccd7;font-size:12px}.toggle input{accent-color:#70a9df;width:15px;height:15px}.section-rule{height:1px;background:var(--line);margin:0}
+.controls{padding:17px 18px 20px;display:grid;gap:17px}.field{display:grid;gap:7px}.field label,.field-title{font:10px 'DM Mono';color:#a5b0bf;letter-spacing:.1em;text-transform:uppercase}.field input,.field select{width:100%;height:39px;border:1px solid #303b49;border-radius:5px;background:#0c1016;color:var(--text);padding:0 11px;font:13px 'Space Grotesk';outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.field select{cursor:pointer}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.color-row{display:flex;align-items:center;gap:10px}.color-row input[type=color]{width:40px;height:34px;padding:3px;border:1px solid #303b49;background:#0c1016;border-radius:5px}.color-row small{color:var(--muted);font:11px 'DM Mono'}.toggle-list{display:grid;gap:11px}.toggle{display:flex;justify-content:space-between;align-items:center;color:#c4ccd7;font-size:12px}.toggle input{accent-color:#70a9df;width:15px;height:15px}.section-rule{height:1px;background:var(--line);margin:0}
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.template{min-height:58px;text-align:left;padding:9px 10px;border:1px solid #303b49;background:#0c1016;color:#aab5c3;border-radius:6px;cursor:pointer}.template strong{display:block;font:11px 'DM Mono';color:#dce5ef;margin-bottom:5px}.template small{display:block;font:10px 'Space Grotesk';color:#7f8da0;line-height:1.35}.template.active,.template:hover{border-color:#78a9d8;background:#15202b}.template.active strong{color:#a9d2fa}.preset{height:34px;border:1px solid #303b49;background:#0c1016;color:#aab5c3;border-radius:5px;font:10px 'DM Mono';cursor:pointer}.preset.active,.preset:hover{border-color:#6d9fcf;color:#dcecff;background:#15202b}
 .actions{display:flex;gap:9px}.btn{border:1px solid #354454;background:#151d27;color:#d9e7f4;padding:11px 14px;border-radius:5px;font:11px 'DM Mono';letter-spacing:.05em;cursor:pointer;transition:.15s}.btn:hover{border-color:#79aede;background:#1a2938}.btn.primary{background:#dceafa;color:#101820;border-color:#dceafa;font-weight:500}.btn.primary:hover{background:#fff}.btn.full{width:100%}
@@ -36,6 +36,7 @@ footer{max-width:1440px;margin:0 auto;padding:0 28px 26px;color:#596575;font:10p
 <div class="two"><div class="field"><label for="tag1">Metadata left</label><input id="tag1" maxlength="24" value="NT / SYSTEMS"></div><div class="field"><label for="tag2">Metadata right</label><input id="tag2" maxlength="24" value="AMD64 · 0x8664"></div></div>
 <div class="field"><label for="detail">Technical annotation</label><input id="detail" maxlength="72" value="ntoskrnl.exe   ·   MmMapViewOfSection   ·   0x00007FF6"></div>
 <div class="field"><label>Accent colour</label><div class="color-row"><input id="accent" type="color" value="#70a9df"><small id="hex">#70A9DF</small></div></div>
+<div class="field"><label for="fontPair">Typography pairing</label><select id="fontPair"><option value="space">Space Grotesk + DM Mono — balanced</option><option value="plex">IBM Plex Sans + IBM Plex Mono — technical</option><option value="sora">Sora + IBM Plex Mono — geometric</option><option value="rajdhani">Rajdhani + Share Tech Mono — condensed</option></select></div>
 <div class="field"><label>Layout preset</label><div class="presets"><button class="preset active" data-layout="left">01 / LEFT</button><button class="preset" data-layout="center">02 / CENTER</button><button class="preset" data-layout="right">03 / RIGHT</button></div></div>
 <div class="field"><label>Design template</label><div class="template-grid" role="group" aria-label="Banner design template">
 <button class="template active" data-template="memory" aria-pressed="true"><strong>01 / MEMORY MAP</strong><small>Address space · memory regions</small></button>
@@ -69,7 +70,8 @@ let template='memory';
 function draw(){
  const [w,h]=$('size').value.split('x').map(Number);canvas.width=w;canvas.height=h;
  const accent=$('accent').value, name=$('name').value.trim()||'YOUR NAME', subtitle=$('subtitle').value.trim(), tag1=$('tag1').value.trim(),tag2=$('tag2').value.trim(),detail=$('detail').value.trim();
- const mono='"DM Mono",monospace', sans='"Space Grotesk",Arial,sans-serif';
+ const pairs={space:{sans:'"Space Grotesk",Arial,sans-serif',mono:'"DM Mono",monospace'},plex:{sans:'"IBM Plex Sans",Arial,sans-serif',mono:'"IBM Plex Mono",monospace'},sora:{sans:'"Sora",Arial,sans-serif',mono:'"IBM Plex Mono",monospace'},rajdhani:{sans:'"Rajdhani",Arial,sans-serif',mono:'"Share Tech Mono",monospace'}};
+ const pair=pairs[$('fontPair').value]||pairs.space,mono=pair.mono,sans=pair.sans;
  const a=(x,y)=>{ctx.fillStyle=accent;ctx.fillRect(x,y,Math.max(2,w*.003),Math.max(2,h*.003))};
  const line=(x1,y1,x2,y2,color='rgba(142,170,198,.25)',width=1)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
  const txt=(text,x,y,size,color='#aab8c8',font=mono,weight='400',align='left')=>{ctx.fillStyle=color;ctx.font=weight+' '+Math.round(size)+'px '+font;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(text,x,y)};
@@ -77,6 +79,15 @@ function draw(){
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#080c12';ctx.fillRect(0,0,w,h);
  const bg=ctx.createRadialGradient(w*.52,h*.48,0,w*.52,h*.48,w*.78);bg.addColorStop(0,'#172332');bg.addColorStop(.58,'#0e151f');bg.addColorStop(1,'#080c12');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  if($('grid').checked){ctx.strokeStyle='rgba(125,158,190,.065)';ctx.lineWidth=1;for(let x=0;x<w;x+=32){line(x,0,x,h,'rgba(125,158,190,.065)')}for(let y=0;y<h;y+=32){line(0,y,w,y,'rgba(125,158,190,.065)')}}
+ // Layered depth: restrained light pools, translucent facets and a soft vignette.
+ ctx.save();
+ const glow=ctx.createRadialGradient(w*.78,h*.18,0,w*.78,h*.18,w*.48);glow.addColorStop(0,accent+'22');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ const glow2=ctx.createRadialGradient(w*.12,h*.86,0,w*.12,h*.86,w*.38);glow2.addColorStop(0,'rgba(75,112,151,.13)');glow2.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow2;ctx.fillRect(0,0,w,h);
+ ctx.globalAlpha=.16;ctx.beginPath();ctx.moveTo(w*.58,0);ctx.lineTo(w,0);ctx.lineTo(w,h);ctx.lineTo(w*.86,h);ctx.closePath();ctx.fillStyle=accent;ctx.fill();
+ ctx.globalAlpha=.09;ctx.beginPath();ctx.moveTo(0,h*.68);ctx.lineTo(w*.28,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle='#7798b8';ctx.fill();
+ ctx.globalAlpha=.2;ctx.strokeStyle=accent;ctx.lineWidth=1;ctx.beginPath();ctx.arc(w*.84,h*.32,h*.22,Math.PI*.08,Math.PI*.82);ctx.stroke();ctx.beginPath();ctx.arc(w*.84,h*.32,h*.25,Math.PI*.08,Math.PI*.82);ctx.stroke();
+ const vignette=ctx.createRadialGradient(w*.5,h*.5,h*.18,w*.5,h*.5,w*.78);vignette.addColorStop(.55,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.42)');ctx.globalAlpha=1;ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ ctx.restore();
  frame();
  const left=w*.075,right=w*.925,mid=w*.5,top=h*.22,base=h*.78;
  const anchor=layout==='left'?w*.105:layout==='right'?w*.895:mid;
@@ -91,6 +102,12 @@ function draw(){
    const regions=[['USER SPACE',.62,'rgba(92,151,202,.28)'],['SHARED',.13,'rgba(126,161,185,.24)'],['KERNEL',.25,'rgba(112,169,223,.46)']];
    let yy=by;regions.forEach(([label,portion,color])=>{const rh=bh*portion;ctx.fillStyle=color;ctx.fillRect(bx,yy,bw,rh-3);txt(label,bx+12,yy+rh*.58,h*.018,'#d7e3ef',mono,'500');txt('0x'+Math.round(0x7fff0000+(yy-by)*0x1000).toString(16).toUpperCase(),bx+bw-8,yy+rh*.58,h*.014,'#9bacc0',mono,'400','right');yy+=rh});
    line(bx-12,by,bx-12,by+bh,'rgba(142,170,198,.4)');txt('HIGH',bx+bw+12,by+h*.015,h*.014,'#66788d');txt('LOW',bx+bw+12,by+bh,h*.014,'#66788d');
+   // Address translation chain: compact page-table hierarchy with linked levels.
+   const chainX=left,chainY=h*.64,chainW=w*.49,levels=[['CR3','PML4','PDPT','PD','PT'],['ROOT','L4','L3','L2','L1']];
+   txt('ADDRESS TRANSLATION  /  x64',chainX,chainY-h*.045,h*.015,'#778ba1');
+   const gap=chainW*.018,boxW=(chainW-gap*4)/5,boxH=h*.052;
+   levels[0].forEach((label,i)=>{const xx=chainX+i*(boxW+gap);ctx.fillStyle=i===0?accent:'rgba(88,130,170,.28)';ctx.fillRect(xx,chainY,boxW,boxH);ctx.strokeStyle='rgba(166,197,225,.42)';ctx.strokeRect(xx,chainY,boxW,boxH);txt(label,xx+boxW/2,chainY+boxH*.65,h*.018,i===0?'#08111a':'#d7e3ef',mono,'500','center');if(i<4){line(xx+boxW,chainY+boxH/2,xx+boxW+gap,chainY+boxH/2,accent,2)}});
+   levels[1].forEach((label,i)=>{const xx=chainX+i*(boxW+gap);txt(label,xx+boxW/2,chainY+boxH+h*.027,h*.012,'#65798f',mono,'400','center')});
    identity(anchor,top,1);txt(detail,anchor,top+h*.23,h*.021,'#8e9eb1',mono,'400',align);
    txt('0x00000000',left,h*.72,h*.018,'#65768a');txt('0x7FFFFFFFFFFF',left,h*.76,h*.018,'#65768a');footer();
  } else if(template==='forensic'){
@@ -107,9 +124,14 @@ function draw(){
    txt('EVIDENCE LOG  //  001',left,h*.81,h*.018,'#7f91a6');footer();
  } else if(template==='disasm'){
    txt('STATIC ANALYSIS  /  X64 DISASSEMBLY',left,h*.13,h*.02,accent,mono,'500');
-   const rows=['48 89 5C 24 08     mov [rsp+08h], rbx','57                 push rdi','48 83 EC 20        sub rsp,20h','48 8B F9           mov rdi,rcx','E8 31 04 00 00     call sub_1400012A0','48 85 C0           test rax,rax','74 0A              jz short loc_1400012B8','33 C0              xor eax,eax'];
+   const rows=[['48 89 5C 24 08','mov [rsp+08h], rbx'],['57','push rdi'],['48 83 EC 20','sub rsp,20h'],['48 8B F9','mov rdi,rcx'],['E8 31 04 00 00','call sub_1400012A0'],['48 85 C0','test rax,rax'],['74 0A','jz short loc_1400012B8'],['33 C0','xor eax,eax']];
    const codeX=left,codeY=h*.27,rowH=h*.052;
-   rows.forEach((r,i)=>{txt('1400'+(0x12a0+i*4).toString(16).toUpperCase(),codeX,codeY+i*rowH,h*.016,'#63778e');txt(r,codeX+w*.13,codeY+i*rowH,h*.019,i===4?accent:'#a8b7c8',mono,i===4?'500':'400')});
+   txt('ADDRESS',codeX,codeY-h*.045,h*.013,'#64788e');txt('MACHINE CODE',codeX+w*.13,codeY-h*.045,h*.013,'#64788e');txt('INSTRUCTION',codeX+w*.31,codeY-h*.045,h*.013,'#64788e');
+   rows.forEach(([bytes,ins],i)=>{const yy=codeY+i*rowH;txt('1400'+(0x12a0+i*4).toString(16).toUpperCase(),codeX,yy,h*.014,'#63778e');if(i===4){ctx.fillStyle='rgba(112,169,223,.12)';ctx.fillRect(codeX+w*.125,yy-h*.026,w*.49,rowH*.82)}txt(bytes,codeX+w*.13,yy,h*.017,i===4?accent:'#a8b7c8',mono,i===4?'600':'400');txt(ins,codeX+w*.31,yy,h*.017,i===4?'#dceafa':'#91a2b5',mono,'400')});
+   // Hexadecimal memory window with byte-level grouping.
+   const hexX=left,hexY=h*.76,hexRows=['4D 5A 90 00 03 00 00 00','04 00 00 00 FF FF 00 00'];
+   txt('HEX VIEW  /  FILE HEADER',hexX,hexY-h*.035,h*.013,'#71849a');
+   hexRows.forEach((r,i)=>{txt('0000'+(i*8).toString(16).toUpperCase(),hexX,hexY+i*h*.027,h*.012,'#62768d');txt(r,hexX+w*.10,hexY+i*h*.027,h*.014,i===0?accent:'#9bacc0',mono,'500')});
    line(w*.66,h*.22,w*.66,h*.72,'rgba(142,170,198,.24)');
    txt('SYMBOL',w*.7,h*.29,h*.016,'#6f8298');txt(name.toUpperCase(),w*.7,h*.35,h*.035,'#edf3fa',sans,'700');
    txt('MODULE',w*.7,h*.44,h*.016,'#6f8298');txt('ntoskrnl.exe',w*.7,h*.49,h*.02,'#c1cfdd');
@@ -132,7 +154,8 @@ function draw(){
    const nodes=[{x:.18,y:.43,r:13,t:'HOST'},{x:.39,y:.29,r:10,t:'KERNEL'},{x:.57,y:.55,r:12,t:'PROCESS'},{x:.78,y:.32,r:10,t:'MEMORY'},{x:.84,y:.69,r:8,t:'IO'},{x:.36,y:.73,r:8,t:'DRIVER'}];
    const edges=[[0,1],[1,2],[2,3],[2,4],[0,5],[5,2],[1,3]];
    edges.forEach(([i,j])=>{const p=nodes[i],q=nodes[j];line(p.x*w,p.y*h,q.x*w,q.y*h,'rgba(112,169,223,.34)',2)});
-   nodes.forEach((n,i)=>{ctx.beginPath();ctx.arc(n.x*w,n.y*h,n.r,0,Math.PI*2);ctx.fillStyle=i===2?accent:'#172b40';ctx.fill();ctx.strokeStyle='rgba(154,190,224,.8)';ctx.lineWidth=1;ctx.stroke();txt(n.t,n.x*w,n.y*h+h*.045,h*.014,'#9aadc1',mono,'500','center')});
+   // Subtle orbital rings and node halos give the graph depth without visual noise.
+   nodes.forEach((n,i)=>{ctx.beginPath();ctx.arc(n.x*w,n.y*h,n.r*2.15,0,Math.PI*2);ctx.strokeStyle=i===2?accent+'55':'rgba(112,169,223,.16)';ctx.lineWidth=1;ctx.stroke();ctx.beginPath();ctx.arc(n.x*w,n.y*h,n.r,0,Math.PI*2);ctx.fillStyle=i===2?accent:'#172b40';ctx.fill();ctx.strokeStyle='rgba(154,190,224,.8)';ctx.lineWidth=1;ctx.stroke();txt(n.t,n.x*w,n.y*h+h*.045,h*.014,'#9aadc1',mono,'500','center')});
    txt(name.toUpperCase(),left,h*.79,h*.065,'#edf3fa',sans,'700');txt(subtitle.toUpperCase(),left,h*.83,h*.017,accent,mono,'500');
    footer();
  }
@@ -145,7 +168,7 @@ document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{layout=btn.dataset.layout;document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b===btn));draw()}));
 document.querySelectorAll('.template').forEach(btn=>btn.addEventListener('click',()=>{template=btn.dataset.template;document.querySelectorAll('.template').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});draw()}));
 $('download').addEventListener('click',()=>{const a=document.createElement('a');a.download='internals-banner.png';a.href=canvas.toDataURL('image/png');a.click()});
-$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('size').value='1500x500';['grid','coords','labels'].forEach(k=>$(k).checked=true);$('scan').checked=false;layout='left';template='memory';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.layout==='left'));document.querySelectorAll('.template').forEach(b=>{const active=b.dataset.template==='memory';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});draw()});
+$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('size').value='1500x500';$('fontPair').value='space';['grid','coords','labels'].forEach(k=>$(k).checked=true);$('scan').checked=false;layout='left';template='memory';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.layout==='left'));document.querySelectorAll('.template').forEach(b=>{const active=b.dataset.template==='memory';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});draw()});
 $('randomize').addEventListener('click',()=>{$('detail').value=annotations[Math.floor(Math.random()*annotations.length)];draw()});
 draw();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
