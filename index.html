@@ -109,7 +109,7 @@ function draw(){
    levels[0].forEach((label,i)=>{const xx=chainX+i*(boxW+gap);ctx.fillStyle=i===0?accent:'rgba(88,130,170,.28)';ctx.fillRect(xx,chainY,boxW,boxH);ctx.strokeStyle='rgba(166,197,225,.42)';ctx.strokeRect(xx,chainY,boxW,boxH);txt(label,xx+boxW/2,chainY+boxH*.65,h*.018,i===0?'#08111a':'#d7e3ef',mono,'500','center');if(i<4){line(xx+boxW,chainY+boxH/2,xx+boxW+gap,chainY+boxH/2,accent,2)}});
    levels[1].forEach((label,i)=>{const xx=chainX+i*(boxW+gap);txt(label,xx+boxW/2,chainY+boxH+h*.027,h*.012,'#65798f',mono,'400','center')});
    identity(anchor,top,1);txt(detail,anchor,top+h*.23,h*.021,'#8e9eb1',mono,'400',align);
-   txt('0x00000000',left,h*.72,h*.018,'#65768a');txt('0x7FFFFFFFFFFF',left,h*.76,h*.018,'#65768a');footer();
+   footer();
  } else if(template==='forensic'){
    // Evidence dossier composition
    txt('INCIDENT RESPONSE  /  CASE FILE',left,h*.13,h*.02,accent,mono,'500');
