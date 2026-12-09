@@ -91,5 +91,6 @@ $('download').addEventListener('click',()=>{const a=document.createElement('a');
 $('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('size').value='1500x500';['grid','coords','labels'].forEach(k=>$(k).checked=true);$('scan').checked=false;layout='left';document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b.dataset.layout==='left'));draw()});
 $('randomize').addEventListener('click',()=>{$('detail').value=annotations[Math.floor(Math.random()*annotations.length)];draw()});
 draw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 </script>
 </body></html>
